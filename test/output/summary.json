@@ -1,0 +1,16 @@
+{
+  "agent": "control-agent",
+  "task_count": 80,
+  "categories": [
+    "Code debugging",
+    "Code generation",
+    "Factual knowledge",
+    "Logical / deductive reasoning",
+    "Mathematical reasoning",
+    "Named entity recognition",
+    "Sentiment classification",
+    "Text summarisation"
+  ],
+  "total_tokens": 16897,
+  "total_estimated_cost": 0.0
+}

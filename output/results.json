@@ -1,0 +1,482 @@
+[
+  {
+    "task_id": "c1-t01",
+    "category": "Factual knowledge",
+    "prompt": "Explain what blockchain is in one sentence.",
+    "answer": "A shared ledger for secure records."
+  },
+  {
+    "task_id": "c1-t02",
+    "category": "Factual knowledge",
+    "prompt": "What is the difference between a virus and a worm?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t03",
+    "category": "Factual knowledge",
+    "prompt": "What causes the seasons on Earth?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t04",
+    "category": "Factual knowledge",
+    "prompt": "Explain what a compiler does.",
+    "answer": "It translates source code into machine instructions."
+  },
+  {
+    "task_id": "c1-t05",
+    "category": "Factual knowledge",
+    "prompt": "What is the purpose of HTTP?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t06",
+    "category": "Factual knowledge",
+    "prompt": "How does photosynthesis work?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t07",
+    "category": "Factual knowledge",
+    "prompt": "What is a CDN used for?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t08",
+    "category": "Factual knowledge",
+    "prompt": "Describe the difference between RAM and storage.",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t09",
+    "category": "Factual knowledge",
+    "prompt": "What is the function of DNS?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c1-t10",
+    "category": "Factual knowledge",
+    "prompt": "Explain what an API is.",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c2-t01",
+    "category": "Mathematical reasoning",
+    "prompt": "A shirt costs $48 and is 25% off. What is the sale price?",
+    "answer": "$36"
+  },
+  {
+    "task_id": "c2-t02",
+    "category": "Mathematical reasoning",
+    "prompt": "If 3 workers build 12 chairs in 2 hours, how many chairs does 1 worker build in 2 hours?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c2-t03",
+    "category": "Mathematical reasoning",
+    "prompt": "A train travels 180 miles in 3 hours. What is the average speed?",
+    "answer": "60 mph"
+  },
+  {
+    "task_id": "c2-t04",
+    "category": "Mathematical reasoning",
+    "prompt": "A savings account earns 6% annual interest on $500. How much is in the account after 1 year?",
+    "answer": "$530"
+  },
+  {
+    "task_id": "c2-t05",
+    "category": "Mathematical reasoning",
+    "prompt": "What is 35% of 240?",
+    "answer": "84"
+  },
+  {
+    "task_id": "c2-t06",
+    "category": "Mathematical reasoning",
+    "prompt": "The price rises from $80 to $100. What is the percentage increase?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c2-t07",
+    "category": "Mathematical reasoning",
+    "prompt": "If 4 notebooks cost $14, how much do 9 notebooks cost?",
+    "answer": "$39"
+  },
+  {
+    "task_id": "c2-t08",
+    "category": "Mathematical reasoning",
+    "prompt": "A rectangle has length 12 and width 7. What are its area and perimeter?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c2-t09",
+    "category": "Mathematical reasoning",
+    "prompt": "A class has 24 students and 3/8 are girls. How many girls are there?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c2-t10",
+    "category": "Mathematical reasoning",
+    "prompt": "A shop gives a 15% discount on a $90 item. What is the final price?",
+    "answer": "Short answer"
+  },
+  {
+    "task_id": "c3-t01",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: I loved the quick service and friendly staff.",
+    "answer": "Positive"
+  },
+  {
+    "task_id": "c3-t02",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: The app crashed twice and the support team was unhelpful.",
+    "answer": "Negative"
+  },
+  {
+    "task_id": "c3-t03",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: The movie was okay, but it felt a bit too long.",
+    "answer": "Neutral"
+  },
+  {
+    "task_id": "c3-t04",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: The package arrived on time and the quality was excellent.",
+    "answer": "Positive"
+  },
+  {
+    "task_id": "c3-t05",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: I am disappointed because the battery life is terrible.",
+    "answer": "Neutral"
+  },
+  {
+    "task_id": "c3-t06",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: The restaurant was busy, but the food was delicious.",
+    "answer": "Neutral"
+  },
+  {
+    "task_id": "c3-t07",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: The product is fine, but it does not stand out.",
+    "answer": "Neutral"
+  },
+  {
+    "task_id": "c3-t08",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: Everything worked perfectly from the first day.",
+    "answer": "Positive"
+  },
+  {
+    "task_id": "c3-t09",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: I expected more, but the experience was average.",
+    "answer": "Neutral"
+  },
+  {
+    "task_id": "c3-t10",
+    "category": "Sentiment classification",
+    "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: The instructions were confusing and the setup was frustrating.",
+    "answer": "Negative"
+  },
+  {
+    "task_id": "c4-t01",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: The city launched a new public transport app that helps riders check routes, buy tickets, and receive live updates during delays.",
+    "answer": "New transit app improves route access and ticketing."
+  },
+  {
+    "task_id": "c4-t02",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in under 20 words: The museum reopened after renovations and now offers free weekend entry for students and families.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t03",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: A small team of engineers spent the weekend improving the website so that pages load faster and navigation feels simpler.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t04",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: The local library introduced evening study groups and a digital archive to support learners who cannot visit during the day.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t05",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: A storm disrupted flights across the region, but emergency crews restored power to most homes by midnight.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t06",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: The company released a new laptop with a longer battery life, better cooling, and a brighter display.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t07",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: Researchers found that regular walking improves mood, sleep quality, and energy levels for many adults.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t08",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: The startup opened a new training program to help young developers build practical AI projects with open tools.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t09",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: The festival featured food stalls, live music, and a community art exhibition that attracted thousands of visitors.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c4-t10",
+    "category": "Text summarisation",
+    "prompt": "Summarise the following text in one sentence: The school introduced a robot club where students learn coding, design, and teamwork through hands-on projects.",
+    "answer": "Short summary"
+  },
+  {
+    "task_id": "c5-t01",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Alice Johnson met the CEO of OpenAI in London on 14 March 2024.",
+    "answer": "Person: Alice Johnson; Organization: OpenAI; Location: London; Date: 14 March 2024"
+  },
+  {
+    "task_id": "c5-t02",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Maria Chen visited Microsoft headquarters in Seattle last Tuesday.",
+    "answer": "Person: Maria Chen\nOrganization: Microsoft\nLocation: Seattle\nDate: last Tuesday"
+  },
+  {
+    "task_id": "c5-t03",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Dr. Patel spoke at Harvard University in Boston on 2 June.",
+    "answer": "Person: Dr. Patel\nOrganization: Harvard University\nLocation: Boston\nDate: 2 June"
+  },
+  {
+    "task_id": "c5-t04",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Thomas Brown joined Google in Berlin in 2021.",
+    "answer": "Person: Thomas Brown\nOrganization: Google\nLocation: Berlin\nDate: 2021"
+  },
+  {
+    "task_id": "c5-t05",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: The conference at Stanford University in California began on 10 October.",
+    "answer": "Organization: Stanford University\nLocation: California\nDate: 10 October\nPerson: None"
+  },
+  {
+    "task_id": "c5-t06",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Sara Ali met the director of UNICEF in Nairobi on 7 January.",
+    "answer": "Person: Sara Ali\nOrganization: UNICEF\nLocation: Nairobi\nDate: 7 January"
+  },
+  {
+    "task_id": "c5-t07",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Daniel Kim worked at Amazon in Toronto during March 2023.",
+    "answer": "Person: Daniel Kim\nOrganization: Amazon\nLocation: Toronto\nDate: March 2023"
+  },
+  {
+    "task_id": "c5-t08",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: The team from NASA visited Paris in April 2022.",
+    "answer": "Person: N/A\nOrganization: NASA\nLocation: Paris\nDate: April 2022"
+  },
+  {
+    "task_id": "c5-t09",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: Priya Singh signed a deal with IBM in Dubai on 19 July.",
+    "answer": "Person: Priya Singh\nOrganization: IBM\nLocation: Dubai\nDate: 19 July"
+  },
+  {
+    "task_id": "c5-t10",
+    "category": "Named entity recognition",
+    "prompt": "Extract the person, organization, location, and date from this sentence: James Owen launched a project with Adobe in Tokyo in 2020.",
+    "answer": "Person: James Owen\nOrganization: Adobe\nLocation: Tokyo\nDate: 2020"
+  },
+  {
+    "task_id": "c6-t01",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def greet(name): print(Hello, name)",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t02",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def add_numbers(a, b): return a + b; print(add_numbers(2, 3))",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t03",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def is_even(n): return n % 2 = 0",
+    "answer": "```python\ndef is_even(n): return n % 2 == 0\n```"
+  },
+  {
+    "task_id": "c6-t04",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this JavaScript function and provide the corrected version: function double(x) { return x * 2; } console.log(double('4'))",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t05",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def average(values): total = sum(values) return total / len(values)",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t06",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def max_value(items): return max(items) if items else None",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t07",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def repeat_word(word, times): return word * times",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t08",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this JavaScript function and provide the corrected version: function getLength(arr) { return arr.length; } console.log(getLength(null))",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t09",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def find_index(items, target): for i in range(len(items)): if items[i] == target: return i return -1",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c6-t10",
+    "category": "Code debugging",
+    "prompt": "Find the bug in this Python function and provide the corrected version: def multiply_list(nums): result = 1 for n in nums: result *= n return result",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c7-t01",
+    "category": "Logical / deductive reasoning",
+    "prompt": "Three friends Anna, Ben, and Cara each own a different pet: dog, cat, or fish. Anna does not own the dog. Ben does not own the cat. Who owns the fish?",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c7-t02",
+    "category": "Logical / deductive reasoning",
+    "prompt": "A red box is heavier than a blue box. The blue box is heavier than a green box. Which box is the lightest?",
+    "answer": "Green box"
+  },
+  {
+    "task_id": "c7-t03",
+    "category": "Logical / deductive reasoning",
+    "prompt": "If all roses are flowers and some flowers fade quickly, can you conclude that some roses fade quickly?",
+    "answer": "Cannot conclude"
+  },
+  {
+    "task_id": "c7-t04",
+    "category": "Logical / deductive reasoning",
+    "prompt": "On a shelf, the book on the left is not green. The book on the right is not blue. The middle book is red. Which book color is the left book?",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c7-t05",
+    "category": "Logical / deductive reasoning",
+    "prompt": "If Maya arrives before Leo and Leo arrives before Nina, who arrives last?",
+    "answer": "Nina"
+  },
+  {
+    "task_id": "c7-t06",
+    "category": "Logical / deductive reasoning",
+    "prompt": "A manager says only one of these statements is true: The project is on time, the budget is unchanged, or the team is rested. Which statement is true if the project is not on time and the budget is not unchanged?",
+    "answer": "The team is rested"
+  },
+  {
+    "task_id": "c7-t07",
+    "category": "Logical / deductive reasoning",
+    "prompt": "In a group of five students, each one wears a different color hat: red, blue, green, yellow, or black. If the red hat is not worn by the tallest student and the blue hat is not worn by the shortest student, what can you conclude?",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c7-t08",
+    "category": "Logical / deductive reasoning",
+    "prompt": "If every triangle has three sides and this shape has three sides, can you conclude it is a triangle?",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c7-t09",
+    "category": "Logical / deductive reasoning",
+    "prompt": "A bag contains 3 red balls and 2 blue balls. If one ball is drawn at random, what is the probability it is blue?",
+    "answer": "2/5"
+  },
+  {
+    "task_id": "c7-t10",
+    "category": "Logical / deductive reasoning",
+    "prompt": "If a student studies every day, then they improve. The student improves. Can you conclude they studied every day?",
+    "answer": "No"
+  },
+  {
+    "task_id": "c8-t01",
+    "category": "Code generation",
+    "prompt": "Write a Python function named count_vowels that takes a string and returns the number of vowels in it.",
+    "answer": "```python\ndef count_vowels(text):\n    \"\"\"Returns the number of vowels in a given string.\"\"\"\n    vowels = \"aeiouAEIOU\"\n    count = 0\n    for char in text:\n        if char in vowels:\n            count += 1\n    return count\n```"
+  },
+  {
+    "task_id": "c8-t02",
+    "category": "Code generation",
+    "prompt": "Write a Python function named is_palindrome that returns True if a string reads the same forward and backward.",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c8-t03",
+    "category": "Code generation",
+    "prompt": "Write a JavaScript function named capitalizeWords that capitalizes the first letter of each word in a sentence.",
+    "answer": "```javascript\nconst capitalizeWords = (str) => str.toLowerCase().split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');\n```"
+  },
+  {
+    "task_id": "c8-t04",
+    "category": "Code generation",
+    "prompt": "Write a Python function named sum_even that returns the sum of all even numbers in a list.",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c8-t05",
+    "category": "Code generation",
+    "prompt": "Write a Python function named merge_dicts that merges two dictionaries and returns the result.",
+    "answer": "```python\ndef merge_dicts(d1, d2):\n    return {**d1, **d2}\n```"
+  },
+  {
+    "task_id": "c8-t06",
+    "category": "Code generation",
+    "prompt": "Write a JavaScript function named findMax that returns the largest number in an array.",
+    "answer": "```javascript\nconst findMax = (arr) => {\n  return Math.max(...arr);\n};\n```"
+  },
+  {
+    "task_id": "c8-t07",
+    "category": "Code generation",
+    "prompt": "Write a Python function named flatten that flattens a nested list into a single list.",
+    "answer": "Short fallback answer"
+  },
+  {
+    "task_id": "c8-t08",
+    "category": "Code generation",
+    "prompt": "Write a Python function named remove_duplicates that removes duplicate values from a list while preserving order.",
+    "answer": "```python\ndef remove_duplicates(data: list) -> list:\n    return list(dict.fromkeys(data))\n```"
+  },
+  {
+    "task_id": "c8-t09",
+    "category": "Code generation",
+    "prompt": "Write a Python function named average that returns the average of a list of numbers.",
+    "answer": "```python\ndef average(numbers):\n    return sum(numbers) / len(numbers)\n```"
+  },
+  {
+    "task_id": "c8-t10",
+    "category": "Code generation",
+    "prompt": "Write a Python function named to_title_case that converts a sentence to title case.",
+    "answer": "```python\ndef to_title_case(sentence):\n    return '.'.join(word.capitalize() for word in sentence.split())\n```"
+  }
+]

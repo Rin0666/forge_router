@@ -1,0 +1,14 @@
+{
+  "small": {
+    "provider": "local",
+    "name": "gemma4"
+  },
+  "medium": {
+    "provider": "local",
+    "name": "gemma4"
+  },
+  "large": {
+    "provider": "local",
+    "name": "gemma4"
+  }
+}

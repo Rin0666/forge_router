@@ -1,0 +1,50 @@
+{
+  "track1": {
+    "agent": "track1",
+    "task_count": 80,
+    "categories": [
+      "Code debugging",
+      "Code generation",
+      "Factual knowledge",
+      "Logical / deductive reasoning",
+      "Mathematical reasoning",
+      "Named entity recognition",
+      "Sentiment classification",
+      "Text summarisation"
+    ],
+    "total_tokens": 4412,
+    "total_estimated_cost": 0.0
+  },
+  "control_agent": {
+    "agent": "control-agent",
+    "task_count": 80,
+    "categories": [
+      "Code debugging",
+      "Code generation",
+      "Factual knowledge",
+      "Logical / deductive reasoning",
+      "Mathematical reasoning",
+      "Named entity recognition",
+      "Sentiment classification",
+      "Text summarisation"
+    ],
+    "total_tokens": 16897,
+    "total_estimated_cost": 0.0
+  },
+  "prompt_optimized_agent": {
+    "agent": "prompt-optimized-agent",
+    "task_count": 80,
+    "categories": [
+      "Code debugging",
+      "Code generation",
+      "Factual knowledge",
+      "Logical / deductive reasoning",
+      "Mathematical reasoning",
+      "Named entity recognition",
+      "Sentiment classification",
+      "Text summarisation"
+    ],
+    "total_tokens": 5600,
+    "total_estimated_cost": 0.0
+  }
+}

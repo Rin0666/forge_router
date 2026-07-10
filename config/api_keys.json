@@ -1,0 +1,9 @@
+{
+  "fireworks": {
+    "api_key": "",
+    "base_url": "http://localhost:11434"
+  },
+  "ollama": {
+    "base_url": "http://localhost:11434"
+  }
+}

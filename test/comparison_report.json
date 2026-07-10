@@ -1,0 +1,45 @@
+{
+  "track1": {
+    "task_count": 80,
+    "summary": {
+      "total_tasks": 80,
+      "total_prompt_tokens": 4042,
+      "total_completion_tokens": 5180,
+      "total_tokens": 9222,
+      "estimated_total_credits": 0.0,
+      "note": "Token counts are estimated from text length and are not the exact provider-reported counts.",
+      "providers": {
+        "local": 80
+      }
+    },
+    "total_tokens": 9222,
+    "total_estimated_cost": 0.0
+  },
+  "control_agent": {
+    "task_count": 80,
+    "summary": {
+      "agent": "control-agent",
+      "task_count": 80,
+      "categories": [
+        "Code debugging",
+        "Code generation",
+        "Factual knowledge",
+        "Logical / deductive reasoning",
+        "Mathematical reasoning",
+        "Named entity recognition",
+        "Sentiment classification",
+        "Text summarisation"
+      ],
+      "total_tokens": 16897,
+      "total_estimated_cost": 0.0
+    },
+    "total_tokens": 16897,
+    "total_estimated_cost": 0.0
+  },
+  "token_comparison": {
+    "track1_total_tokens": 9222,
+    "control_total_tokens": 16897,
+    "difference": 7675,
+    "control_vs_track1_ratio": 1.832
+  }
+}

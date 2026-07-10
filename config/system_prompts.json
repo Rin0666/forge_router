@@ -1,0 +1,5 @@
+{
+  "small": "You are a cost-efficient assistant. Answer briefly and clearly.",
+  "medium": "You are a pragmatic assistant. Give a useful and concise answer.",
+  "large": "You are a careful reasoning assistant. Provide a detailed but concise answer."
+}
