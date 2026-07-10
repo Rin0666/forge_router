@@ -33,11 +33,13 @@ SYSTEM_CONFIG = load_json(CONFIG_DIR / "system_config.json", {
     "timeout_seconds": 30,
     "max_retries": 2,
 })
+SYSTEM_CONFIG["ollama_base_url"] = os.environ.get("OLLAMA_BASE_URL", SYSTEM_CONFIG.get("ollama_base_url", "http://localhost:11434"))
+SYSTEM_CONFIG["mode"] = os.environ.get("AGENT_MODE", SYSTEM_CONFIG.get("mode", "local"))
 
 MODELS_CONFIG = load_json(CONFIG_DIR / "models.json", {
-    "small": {"provider": "local", "name": "gemma4"},
-    "medium": {"provider": "local", "name": "gemma4"},
-    "large": {"provider": "local", "name": "gemma4"},
+    "small": {"provider": "local", "name": "gemma3:4b"},
+    "medium": {"provider": "local", "name": "gemma3:4b"},
+    "large": {"provider": "local", "name": "gemma3:4b"},
 })
 
 API_CONFIG = load_json(CONFIG_DIR / "api_keys.json", {
@@ -47,9 +49,12 @@ API_CONFIG = load_json(CONFIG_DIR / "api_keys.json", {
         "allowed_models": os.environ.get("ALLOWED_MODELS", "").split(",") if os.environ.get("ALLOWED_MODELS") else [],
     },
     "ollama": {
-        "base_url": SYSTEM_CONFIG.get("ollama_base_url", "http://localhost:11434"),
+        "base_url": os.environ.get("OLLAMA_BASE_URL", SYSTEM_CONFIG.get("ollama_base_url", "http://localhost:11434")),
     },
 })
+API_CONFIG.setdefault("ollama", {})["base_url"] = os.environ.get("OLLAMA_BASE_URL", API_CONFIG.get("ollama", {}).get("base_url", SYSTEM_CONFIG["ollama_base_url"]))
+API_CONFIG.setdefault("fireworks", {})["api_key"] = os.environ.get("FIREWORKS_API_KEY", API_CONFIG.get("fireworks", {}).get("api_key", ""))
+API_CONFIG.setdefault("fireworks", {})["base_url"] = os.environ.get("FIREWORKS_BASE_URL", API_CONFIG.get("fireworks", {}).get("base_url", "https://api.fireworks.ai/inference/v1"))
 
 PROMPT_CONFIG = load_json(CONFIG_DIR / "system_prompts.json", {
     "small": "You are a cost-efficient assistant. Answer briefly and clearly.",

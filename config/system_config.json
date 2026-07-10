@@ -1,8 +1,8 @@
 {
   "mode": "local",
   "default_provider": "local",
-  "fallback_provider": "online",
-  "ollama_base_url": "http://localhost:11434",
+  "fallback_provider": "none",
+  "ollama_base_url": "http://127.0.0.1:11434",
   "timeout_seconds": 30,
   "max_retries": 2
 }

@@ -49,8 +49,8 @@ def select_model(level: str, provider: str) -> str:
     """Select a concrete model name for the chosen provider."""
     routing = MODELS_CONFIG.get(level, {})
     if provider == "local":
-        local_candidates = [routing.get("name"), "gemma4", "gemma3:4b"]
-        return next((candidate for candidate in local_candidates if candidate), "gemma4")
+        local_candidates = [routing.get("name"), "gemma3:4b"]
+        return next((candidate for candidate in local_candidates if candidate), "gemma3:4b")
     if provider == "online":
         online_candidates = [routing.get("name"), "accounts/fireworks/models/llama-v3p1-8b-instruct", "accounts/fireworks/models/llama-v3p1-70b-instruct"]
         return next((candidate for candidate in online_candidates if candidate), "accounts/fireworks/models/llama-v3p1-8b-instruct")

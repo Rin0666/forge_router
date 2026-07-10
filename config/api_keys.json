@@ -1,7 +1,7 @@
 {
   "fireworks": {
-    "api_key": "",
-    "base_url": "http://localhost:11434"
+    "api_key": "fw_HE16hSARy1JVny34MeXA4f",
+    "base_url": "https://api.fireworks.ai/inference/v1"
   },
   "ollama": {
     "base_url": "http://localhost:11434"

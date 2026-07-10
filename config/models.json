@@ -1,14 +1,14 @@
 {
   "small": {
     "provider": "local",
-    "name": "gemma4"
+    "name": "gemma3:4b"
   },
   "medium": {
     "provider": "local",
-    "name": "gemma4"
+    "name": "gemma3:4b"
   },
   "large": {
     "provider": "local",
-    "name": "gemma4"
+    "name": "gemma3:4b"
   }
 }

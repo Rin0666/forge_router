@@ -25,12 +25,16 @@ def write_outputs(output_path: Path | None, results: list[dict[str, Any]], usage
     """Write the results JSON, per-task usage JSON, and a summary usage JSON to disk."""
     path = output_path or find_output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
+    print(f"[output] Output directory: {path.parent}", flush=True)
+
     with path.open("w", encoding="utf-8") as handle:
         json.dump(results, handle, indent=2)
+    print(f"[output] Wrote results: {path}", flush=True)
 
     usage_path = path.parent / "usage.json"
     with usage_path.open("w", encoding="utf-8") as handle:
         json.dump(usage_report, handle, indent=2)
+    print(f"[output] Wrote usage: {usage_path}", flush=True)
 
     total_prompt_tokens = sum(item.get("prompt_tokens", 0) for item in usage_report)
     total_completion_tokens = sum(item.get("completion_tokens", 0) for item in usage_report)
@@ -51,3 +55,4 @@ def write_outputs(output_path: Path | None, results: list[dict[str, Any]], usage
     summary_path = path.parent / "summary.json"
     with summary_path.open("w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
+    print(f"[output] Wrote summary: {summary_path}", flush=True)
