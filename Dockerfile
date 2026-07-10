@@ -16,7 +16,7 @@ RUN curl -fsSL https://ollama.com/install.sh | sh
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
+    && pip install -r requirements.txt
 
 RUN set -eux; \
     ollama serve & \
