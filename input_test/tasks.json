@@ -1,0 +1,10 @@
+[
+  {"task_id": "c1-t01", "category": "Factual knowledge", "prompt": "Explain what blockchain is in one sentence."},
+  {"task_id": "c2-t01", "category": "Mathematical reasoning", "prompt": "A shirt costs $48 and is 25% off. What is the sale price?"},
+  {"task_id": "c3-t01", "category": "Sentiment classification", "prompt": "Classify the sentiment of this review as positive, negative, or neutral and justify it in one sentence: I loved the quick service and friendly staff."},
+  {"task_id": "c4-t01", "category": "Text summarisation", "prompt": "Summarise the following text in one sentence: The city launched a new public transport app that helps riders check routes, buy tickets, and receive live updates during delays."},
+  {"task_id": "c5-t01", "category": "Named entity recognition", "prompt": "Extract the person, organization, location, and date from this sentence: Alice Johnson met the CEO of OpenAI in London on 14 March 2024."},
+  {"task_id": "c6-t01", "category": "Code debugging", "prompt": "Find the bug in this Python function and provide the corrected version: def greet(name): print(Hello, name)"},
+  {"task_id": "c7-t01", "category": "Logical / deductive reasoning", "prompt": "Three friends Anna, Ben, and Cara each own a different pet: dog, cat, or fish. Anna does not own the dog. Ben does not own the cat. Who owns the fish?"},
+  {"task_id": "c8-t01", "category": "Code generation", "prompt": "Write a Python function named count_vowels that takes a string and returns the number of vowels in it."}
+]

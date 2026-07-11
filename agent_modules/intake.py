@@ -11,6 +11,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_PATHS = [Path("/input/tasks.json"), ROOT / "input" / "tasks.json"]
+FALLBACK_INPUT_PATH = ROOT / "input_test" / "tasks.json"
 
 
 def find_input_path() -> Path:
@@ -18,14 +19,27 @@ def find_input_path() -> Path:
     for path in INPUT_PATHS:
         if path.exists():
             return path
-    return ROOT / "input" / "tasks.json"
+    return FALLBACK_INPUT_PATH
 
 
 def load_tasks(input_path: Path | None = None) -> list[dict[str, Any]]:
-    """Load tasks from JSON. Returns an empty list if no file exists."""
+    """Load tasks from JSON, falling back to input_test/tasks.json when empty."""
     path = input_path or find_input_path()
-    if not path.exists():
+    tasks = _read_tasks(path)
+    if tasks:
+        return tasks
+    if path != FALLBACK_INPUT_PATH:
+        return _read_tasks(FALLBACK_INPUT_PATH)
+    return []
+
+
+def _read_tasks(path: Path) -> list[dict[str, Any]]:
+    """Read a task list from a JSON file."""
+    if not path.exists() or path.stat().st_size == 0:
         return []
-    with path.open("r", encoding="utf-8") as handle:
-        data = json.load(handle)
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except json.JSONDecodeError:
+        return []
     return data if isinstance(data, list) else []

@@ -28,6 +28,7 @@ The pipeline stages are:
 |-- agent_modules/              # Pipeline, routing, execution, intake, reporting
 |-- config/                     # Runtime config, model routing, prompts, API config
 |-- input/tasks.json            # Tasks to process
+|-- input_test/tasks.json       # Tracked fallback tasks
 |-- output/                     # Generated result files
 |-- Dockerfile                  # Docker image definition
 |-- entrypoint.sh               # Starts Ollama, then runs the agent
@@ -50,7 +51,7 @@ Each task should be an object with a `task_id` and either `prompt` or `message`:
 ]
 ```
 
-The repository already includes a larger sample task file at `input/tasks.json` and a minimal example at `sample_input.json`.
+The repository includes fallback sample tasks at `input_test/tasks.json`. If `input/tasks.json` is missing, empty, invalid JSON, or not a JSON array, the agent uses `input_test/tasks.json`.
 
 ## Quick Start
 
