@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-echo "[local-model] Starting Ollama with model ${OLLAMA_MODEL:-gemma3:4b}"
+echo "[local-model] Starting Ollama with model ${OLLAMA_MODEL:-gemma4:e4b}"
 ollama serve &
 OLLAMA_PID="$!"
 

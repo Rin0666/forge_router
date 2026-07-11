@@ -1,8 +1,11 @@
 {
-  "mode": "local",
+  "mode": "auto",
   "default_provider": "local",
-  "fallback_provider": "none",
+  "fallback_provider": "online",
   "ollama_base_url": "http://127.0.0.1:11434",
+  "local_model": "gemma4:e4b",
+  "fireworks_model": "accounts/fireworks/models/minimax-m1",
+  "local_answer_threshold": 0.72,
   "timeout_seconds": 30,
   "max_retries": 2
 }

@@ -14,9 +14,17 @@ if not exist input mkdir input
 if not exist output mkdir output
 
 echo Running Docker container...
+if exist .env (
+    docker run --rm ^
+        --env-file .env ^
+        -v "%cd%\input:/app/input" ^
+        -v "%cd%\output:/app/output" ^
+        %IMAGE_NAME%
+) else (
 docker run --rm ^
     -v "%cd%\input:/app/input" ^
     -v "%cd%\output:/app/output" ^
     %IMAGE_NAME%
+)
 
 pause

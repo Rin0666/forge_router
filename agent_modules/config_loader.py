@@ -14,6 +14,22 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 
 
+def load_env_file(path: Path) -> None:
+    """Load simple KEY=VALUE lines into the environment when unset."""
+    if not path.exists():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
+            continue
+        key, value = stripped.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
 def load_json(path: Path, default: Any) -> Any:
     """Load JSON from disk, falling back to a default value on failure."""
     if not path.exists():
@@ -22,24 +38,31 @@ def load_json(path: Path, default: Any) -> Any:
         with path.open("r", encoding="utf-8") as handle:
             return json.load(handle)
     except Exception:
-        return default
+            return default
 
+
+load_env_file(ROOT / ".env")
 
 SYSTEM_CONFIG = load_json(CONFIG_DIR / "system_config.json", {
-    "mode": "local",
+    "mode": "auto",
     "default_provider": "local",
     "fallback_provider": "online",
     "ollama_base_url": "http://localhost:11434",
+    "local_model": "gemma4:e4b",
+    "fireworks_model": "accounts/fireworks/models/minimax-m1",
+    "local_answer_threshold": 0.72,
     "timeout_seconds": 30,
     "max_retries": 2,
 })
 SYSTEM_CONFIG["ollama_base_url"] = os.environ.get("OLLAMA_BASE_URL", SYSTEM_CONFIG.get("ollama_base_url", "http://localhost:11434"))
 SYSTEM_CONFIG["mode"] = os.environ.get("AGENT_MODE", SYSTEM_CONFIG.get("mode", "local"))
+SYSTEM_CONFIG["local_model"] = os.environ.get("OLLAMA_MODEL", SYSTEM_CONFIG.get("local_model", "gemma4:e4b"))
+SYSTEM_CONFIG["fireworks_model"] = os.environ.get("FIREWORKS_MODEL", SYSTEM_CONFIG.get("fireworks_model", "accounts/fireworks/models/minimax-m1"))
 
 MODELS_CONFIG = load_json(CONFIG_DIR / "models.json", {
-    "small": {"provider": "local", "name": "gemma3:4b"},
-    "medium": {"provider": "local", "name": "gemma3:4b"},
-    "large": {"provider": "local", "name": "gemma3:4b"},
+    "small": {"provider": "auto", "name": "gemma4:e4b", "online_name": "accounts/fireworks/models/minimax-m1"},
+    "medium": {"provider": "auto", "name": "gemma4:e4b", "online_name": "accounts/fireworks/models/minimax-m1"},
+    "large": {"provider": "auto", "name": "gemma4:e4b", "online_name": "accounts/fireworks/models/minimax-m1"},
 })
 
 API_CONFIG = load_json(CONFIG_DIR / "api_keys.json", {

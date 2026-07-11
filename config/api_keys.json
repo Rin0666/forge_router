@@ -1,6 +1,6 @@
 {
   "fireworks": {
-    "api_key": "fw_HE16hSARy1JVny34MeXA4f",
+    "api_key": "",
     "base_url": "https://api.fireworks.ai/inference/v1"
   },
   "ollama": {

@@ -18,7 +18,15 @@ if (!(Test-Path "output")) {
 
 Write-Host "Running container..."
 
+if (Test-Path ".env") {
+    docker run --rm `
+        --env-file .env `
+        -v "${PWD}\input:/app/input" `
+        -v "${PWD}\output:/app/output" `
+        $image
+} else {
 docker run --rm `
     -v "${PWD}\input:/app/input" `
     -v "${PWD}\output:/app/output" `
     $image
+}

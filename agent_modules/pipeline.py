@@ -11,7 +11,7 @@ from typing import Any
 from .config_loader import SYSTEM_CONFIG
 from .execution import build_usage, call_fireworks, call_ollama
 from .reporting import write_outputs
-from .routing import build_prompt, classify_task, resolve_provider, select_model
+from .routing import build_analysis_prompt, build_prompt, heuristic_decision, parse_analysis, resolve_provider, select_model
 from .intake import load_tasks
 
 
@@ -27,75 +27,100 @@ def fallback_answer(task: dict[str, Any]) -> str:
     return "A helpful answer for this task will be generated once the configured model is reachable."
 
 
-def answer_task(task: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+def analyze_task(task: dict[str, Any]) -> dict[str, Any]:
+    """Run local prompt optimization, classification, complexity, and answerability checks."""
+    task_id = task.get("task_id", "unknown-task")
+    local_model = SYSTEM_CONFIG.get("local_model", "gemma4:e4b")
+    try:
+        print(f"[analysis] {task_id}: calling local analyzer ({local_model})", flush=True)
+        raw_analysis, _usage = call_ollama(build_analysis_prompt(task), local_model)
+        return parse_analysis(raw_analysis, task)
+    except Exception as exc:
+        print(f"[analysis] {task_id}: local analyzer failed: {exc}", flush=True)
+        return heuristic_decision(task, "heuristic_after_local_analysis_failure")
+
+
+def answer_task(task: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, Any]]:
     """Process one task through the configured provider pipeline."""
-    level = classify_task(task.get("prompt") or task.get("message") or "")
-    prompt = build_prompt(task, level)
-    provider = resolve_provider(level)
+    decision = analyze_task(task)
+    level = decision.get("complexity", "medium")
+    prompt = build_prompt(task, decision)
+    provider = resolve_provider(decision)
     model = select_model(level, provider)
     task_id = task.get("task_id", "unknown-task")
+    decision.update({"selected_provider": provider, "selected_model": model})
 
-    print(f"[routing] {task_id}: level={level}, provider={provider}, model={model}", flush=True)
+    print(
+        f"[routing] {task_id}: level={level}, local_ok={decision.get('can_local_answer')}, "
+        f"provider={provider}, model={model}",
+        flush=True,
+    )
 
     if provider == "local":
         try:
             print(f"[execution] {task_id}: calling local Ollama", flush=True)
-            return call_ollama(prompt, model)
+            answer, usage = call_ollama(prompt, model)
+            return answer, usage, decision
         except Exception as exc:
             print(f"[execution] {task_id}: local Ollama failed: {exc}", flush=True)
             if SYSTEM_CONFIG.get("fallback_provider") == "online":
                 try:
                     print(f"[execution] {task_id}: trying online fallback", flush=True)
-                    answer, usage = call_fireworks(prompt, model)
-                    return answer, usage
+                    fallback_model = select_model(level, "online")
+                    answer, usage = call_fireworks(prompt, fallback_model)
+                    decision.update({"selected_provider": "online", "selected_model": fallback_model, "fallback_from": "local"})
+                    return answer, usage, decision
                 except Exception as fallback_exc:
                     print(f"[execution] {task_id}: online fallback failed: {fallback_exc}", flush=True)
                     fallback = fallback_answer(task)
                     print(f"[fallback] {task_id}: using built-in fallback answer", flush=True)
-                    return fallback, build_usage(prompt, fallback, "online", model, "fallback")
+                    return fallback, build_usage(prompt, fallback, "online", model, "fallback"), decision
             fallback = fallback_answer(task)
             print(f"[fallback] {task_id}: using built-in fallback answer", flush=True)
-            return fallback, build_usage(prompt, fallback, "local", model, "fallback")
+            return fallback, build_usage(prompt, fallback, "local", model, "fallback"), decision
 
     if provider == "online":
         try:
             print(f"[execution] {task_id}: calling Fireworks", flush=True)
-            return call_fireworks(prompt, model)
+            answer, usage = call_fireworks(prompt, model)
+            return answer, usage, decision
         except Exception as exc:
             print(f"[execution] {task_id}: Fireworks failed: {exc}", flush=True)
             if SYSTEM_CONFIG.get("fallback_provider") == "local":
                 try:
                     print(f"[execution] {task_id}: trying local fallback", flush=True)
-                    answer, usage = call_ollama(prompt, model)
-                    return answer, usage
+                    fallback_model = select_model(level, "local")
+                    answer, usage = call_ollama(prompt, fallback_model)
+                    decision.update({"selected_provider": "local", "selected_model": fallback_model, "fallback_from": "online"})
+                    return answer, usage, decision
                 except Exception as fallback_exc:
                     print(f"[execution] {task_id}: local fallback failed: {fallback_exc}", flush=True)
                     fallback = fallback_answer(task)
                     print(f"[fallback] {task_id}: using built-in fallback answer", flush=True)
-                    return fallback, build_usage(prompt, fallback, "local", model, "fallback")
+                    return fallback, build_usage(prompt, fallback, "local", model, "fallback"), decision
             fallback = fallback_answer(task)
             print(f"[fallback] {task_id}: using built-in fallback answer", flush=True)
-            return fallback, build_usage(prompt, fallback, "online", model, "fallback")
+            return fallback, build_usage(prompt, fallback, "online", model, "fallback"), decision
 
     try:
         print(f"[execution] {task_id}: calling default local Ollama", flush=True)
         answer, usage = call_ollama(prompt, model)
-        return answer, usage
+        return answer, usage, decision
     except Exception as exc:
         print(f"[execution] {task_id}: default local Ollama failed: {exc}", flush=True)
         if os.environ.get("FIREWORKS_API_KEY"):
             try:
                 print(f"[execution] {task_id}: trying Fireworks fallback", flush=True)
                 answer, usage = call_fireworks(prompt, model)
-                return answer, usage
+                return answer, usage, decision
             except Exception as fallback_exc:
                 print(f"[execution] {task_id}: Fireworks fallback failed: {fallback_exc}", flush=True)
                 fallback = fallback_answer(task)
                 print(f"[fallback] {task_id}: using built-in fallback answer", flush=True)
-                return fallback, build_usage(prompt, fallback, "online", model, "fallback")
+                return fallback, build_usage(prompt, fallback, "online", model, "fallback"), decision
         fallback = fallback_answer(task)
         print(f"[fallback] {task_id}: using built-in fallback answer", flush=True)
-        return fallback, build_usage(prompt, fallback, "local", model, "fallback")
+        return fallback, build_usage(prompt, fallback, "local", model, "fallback"), decision
 
 
 def run_pipeline(input_path=None, output_path=None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -109,9 +134,9 @@ def run_pipeline(input_path=None, output_path=None) -> tuple[list[dict[str, Any]
     for index, task in enumerate(tasks):
         task_id = task.get("task_id") or f"task-{index + 1}"
         print(f"[pipeline] Processing {task_id} ({index + 1}/{len(tasks)})", flush=True)
-        answer, usage = answer_task(task)
-        results.append({"task_id": task_id, "answer": answer})
-        usage_report.append({"task_id": task_id, **usage})
+        answer, usage, decision = answer_task(task)
+        results.append({"task_id": task_id, "answer": answer, "route": decision})
+        usage_report.append({"task_id": task_id, **usage, "route": decision})
         print(f"[pipeline] Finished {task_id}: source={usage.get('usage_source')}, tokens={usage.get('total_tokens')}", flush=True)
 
     print("[pipeline] Writing outputs", flush=True)

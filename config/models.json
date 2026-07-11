@@ -1,14 +1,17 @@
 {
   "small": {
-    "provider": "local",
-    "name": "gemma3:4b"
+    "provider": "auto",
+    "name": "gemma4:e4b",
+    "online_name": "accounts/fireworks/models/minimax-m1"
   },
   "medium": {
-    "provider": "local",
-    "name": "gemma3:4b"
+    "provider": "auto",
+    "name": "gemma4:e4b",
+    "online_name": "accounts/fireworks/models/minimax-m1"
   },
   "large": {
-    "provider": "local",
-    "name": "gemma3:4b"
+    "provider": "auto",
+    "name": "gemma4:e4b",
+    "online_name": "accounts/fireworks/models/minimax-m1"
   }
 }
